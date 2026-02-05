@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, use } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,9 +21,10 @@ import Link from "next/link";
 import { mockNews } from "@/lib/mock-data";
 import { News } from "@/types";
 
-export default function NewsEditPage({ params }: { params: { id: string } }) {
+export default function NewsEditPage({ params }: { params: Promise<{ id: string }> }) {
     const router = useRouter();
-    const isNew = params.id === "new";
+    const { id } = use(params);
+    const isNew = id === "new";
     const [isLoading, setIsLoading] = useState(false);
     const [formData, setFormData] = useState<Partial<News>>({
         title: "",
@@ -43,12 +44,12 @@ export default function NewsEditPage({ params }: { params: { id: string } }) {
     useEffect(() => {
         if (!isNew) {
             // Find mock data
-            const newsItem = mockNews.find(n => n.id === params.id);
+            const newsItem = mockNews.find(n => n.id === id);
             if (newsItem) {
                 setFormData(newsItem);
             }
         }
-    }, [params.id, isNew]);
+    }, [id, isNew]);
 
     const handleSave = async () => {
         setIsLoading(true);

@@ -20,7 +20,14 @@ export interface StatCard {
 export interface Service {
   id: string;
   title: string;
+  // Localized fields
+  title_la?: string;
+  description_la?: string;
+  details_la?: string[]; // Array of localized detail strings
+
   slug: string;
+  tags?: string[]; // Shared tags
+  details?: string[]; // Array of detail strings (EN)
   status: Status;
   description: string;
   updatedAt: string;

@@ -45,9 +45,38 @@ export const mockUsers: User[] = [
 ];
 
 export const mockServices: Service[] = [
-    { id: '1', title: 'Web Development', slug: 'web-development', status: 'published', description: 'Full-stack web solutions.', updatedAt: '2023-10-25' },
-    { id: '2', title: 'Mobile App', slug: 'mobile-app', status: 'published', description: 'iOS and Android applications.', updatedAt: '2023-10-20' },
-    { id: '3', title: 'UI/UX Design', slug: 'ui-ux-design', status: 'published', description: 'User-centered design.', updatedAt: '2023-10-15' },
+    {
+        id: '1',
+        title: 'Web Development',
+        title_la: 'ການພັດທະນາເວັບໄຊ',
+        slug: 'web-development',
+        status: 'published',
+        description: 'Full-stack web solutions.',
+        tags: ['React', 'Next.js', 'Frontend'],
+        details: ['Custom Design', 'SEO Optimized', 'Responsive Layout'],
+        details_la: ['ການອອກແບບທີ່ກຳນົດເອງ', 'ປັບປຸງ SEO', 'ຮອງຮັບທຸກໜ້າຈໍ'],
+        updatedAt: '2023-10-25'
+    },
+    {
+        id: '2',
+        title: 'Mobile App',
+        title_la: 'ແອັບມືຖື',
+        slug: 'mobile-app',
+        status: 'published',
+        description: 'iOS and Android applications.',
+        tags: ['iOS', 'Android', 'Flutter'],
+        details: ['Push Notifications', 'Offline Mode', 'App Store Submission'],
+        updatedAt: '2023-10-20'
+    },
+    {
+        id: '3',
+        title: 'UI/UX Design',
+        slug: 'ui-ux-design',
+        status: 'published',
+        description: 'User-centered design.',
+        tags: ['Figma', 'Prototyping'],
+        updatedAt: '2023-10-15'
+    },
     { id: '4', title: 'SEO Optimization', slug: 'seo-optimization', status: 'draft', description: 'Search engine ranking improvement.', updatedAt: '2023-10-10' },
     { id: '5', title: 'Digital Marketing', slug: 'digital-marketing', status: 'published', description: 'Online marketing campaigns.', updatedAt: '2023-10-05' },
     { id: '6', title: 'Cloud Solutions', slug: 'cloud-solutions', status: 'published', description: 'AWS and Azure integration.', updatedAt: '2023-10-01' },

@@ -12,12 +12,14 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { MobileSidebar } from "./MobileSidebar";
 
 export function Topbar() {
     return (
         <header className="h-16 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 flex items-center justify-between px-6 sticky top-0 z-50">
             <div className="flex items-center gap-4 w-1/3">
-                <div className="relative w-full max-w-sm">
+                <MobileSidebar />
+                <div className="relative w-full max-w-sm hidden md:block">
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                     <Input
                         type="search"

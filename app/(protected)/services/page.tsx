@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useState } from "react";
 import { DataTable } from "@/components/shared/DataTable";
 import { ColumnDef } from "@tanstack/react-table";
@@ -67,8 +69,10 @@ export default function ServicesPage() {
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                             <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                            <DropdownMenuItem>
-                                <Pencil className="mr-2 h-4 w-4" /> Edit
+                            <DropdownMenuItem asChild>
+                                <Link href={`/services/${row.original.id}`}>
+                                    <Pencil className="mr-2 h-4 w-4" /> Edit
+                                </Link>
                             </DropdownMenuItem>
                             <DropdownMenuItem className="text-red-600">
                                 <Trash className="mr-2 h-4 w-4" /> Delete
@@ -87,8 +91,10 @@ export default function ServicesPage() {
                     <h1 className="text-3xl font-bold tracking-tight">Services</h1>
                     <p className="text-muted-foreground">Manage service offerings.</p>
                 </div>
-                <Button>
-                    <Plus className="mr-2 h-4 w-4" /> Add Service
+                <Button asChild>
+                    <Link href="/services/new">
+                        <Plus className="mr-2 h-4 w-4" /> Add Service
+                    </Link>
                 </Button>
             </div>
 
